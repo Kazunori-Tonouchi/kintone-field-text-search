@@ -1,0 +1,24 @@
+{
+  "manifest_version": 1,
+  "version": 1,
+  "type": "APP",
+  "name": {
+    "ja": "フィールド指定テキスト検索",
+    "en": "Field Text Search"
+  },
+  "description": {
+    "ja": "指定した複数のフィールドを対象に、一覧画面からキーワード検索できるプラグインです。",
+    "en": "Search records by keyword across the fields you choose, right from the record list."
+  },
+  "icon": "image/icon.png",
+  "desktop": {
+    "js": ["js/query.js", "js/desktop.js"],
+    "css": ["css/desktop.css"]
+  },
+  "config": {
+    "html": "html/config.html",
+    "js": ["js/query.js", "js/config.js"],
+    "css": ["css/config.css"],
+    "required_params": ["fields"]
+  }
+}

@@ -1,0 +1,8 @@
+# 秘密鍵（絶対に公開しない）
+*.ppk
+
+# ビルド成果物（Releases で配布）
+dist/
+
+.DS_Store
+.claude/

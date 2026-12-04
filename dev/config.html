@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>設定画面モック</title>
+<link rel="stylesheet" href="../src/css/config.css"><style>body{font-family:sans-serif;margin:24px;background:#fff}</style></head>
+<body><div id="mount"></div>
+<script src="mock-kintone.js"></script>
+<script>
+fetch('../src/html/config.html').then(r=>r.text()).then(h=>{
+  document.getElementById('mount').innerHTML=h;
+  ['../src/js/query.js','../src/js/config.js'].reduce((p,src)=>p.then(()=>new Promise(res=>{var s=document.createElement('script');s.src=src;s.onload=res;document.body.appendChild(s);})),Promise.resolve());
+});
+</script></body></html>

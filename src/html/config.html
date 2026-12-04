@@ -1,0 +1,82 @@
+<div class="kfts-config" id="kfts-config">
+  <section class="kc-section">
+    <h2 class="kc-h2">検索対象フィールド <span class="kc-required">必須</span></h2>
+    <p class="kc-desc">
+      クリックで選択／解除、<kbd>Shift</kbd>+クリックで範囲選択できます。右側の一覧はドラッグで並び替えでき、その順番で一覧画面に表示されます。
+    </p>
+
+    <div class="kc-picker">
+      <div class="kc-pane">
+        <div class="kc-pane__head">
+          <span class="kc-pane__title">フィールド一覧</span>
+          <span class="kc-pane__meta" id="kc-available-count"></span>
+        </div>
+        <div class="kc-toolbar">
+          <input type="search" id="kc-filter" class="kc-input" placeholder="フィールド名・コードで絞り込み" autocomplete="off">
+          <select id="kc-type-filter" class="kc-select" aria-label="種類で絞り込み">
+            <option value="">すべての種類</option>
+            <option value="text">文字列系</option>
+            <option value="select">選択肢系</option>
+            <option value="number">数値系</option>
+            <option value="table">テーブル内</option>
+          </select>
+        </div>
+        <div class="kc-bulk">
+          <button type="button" class="kc-link" id="kc-select-visible">表示中をすべて選択</button>
+          <button type="button" class="kc-link" id="kc-select-text">文字列系をまとめて選択</button>
+          <button type="button" class="kc-link" id="kc-deselect-visible">表示中を解除</button>
+        </div>
+        <ul class="kc-list" id="kc-available" role="listbox" aria-multiselectable="true" aria-label="フィールド一覧"></ul>
+      </div>
+
+      <div class="kc-pane">
+        <div class="kc-pane__head">
+          <span class="kc-pane__title">選択済み</span>
+          <span class="kc-pane__meta" id="kc-selected-count"></span>
+          <button type="button" class="kc-link kc-link--danger" id="kc-clear">すべて解除</button>
+        </div>
+        <ol class="kc-list kc-list--selected" id="kc-selected" aria-label="選択済みフィールド"></ol>
+        <p class="kc-empty" id="kc-selected-empty">左の一覧からフィールドを選んでください</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="kc-section">
+    <h2 class="kc-h2">検索の動作</h2>
+    <div class="kc-field">
+      <div class="kc-field__label">複数語の扱い（初期値）</div>
+      <label class="kc-radio"><input type="radio" name="kc-mode" value="and" checked> すべての語を含む（AND）</label>
+      <label class="kc-radio"><input type="radio" name="kc-mode" value="or"> いずれかの語を含む（OR）</label>
+    </div>
+    <div class="kc-field">
+      <label class="kc-check"><input type="checkbox" id="kc-allow-mode" checked> 利用者が AND / OR を切り替えられるようにする</label>
+      <label class="kc-check"><input type="checkbox" id="kc-show-chips" checked> 一覧画面で検索対象フィールドを絞り込めるようにする</label>
+      <label class="kc-check"><input type="checkbox" id="kc-highlight" checked> 一覧の該当箇所をハイライトする</label>
+      <label class="kc-check"><input type="checkbox" id="kc-show-count" checked> 検索結果の件数を表示する</label>
+    </div>
+    <div class="kc-field kc-field--inline">
+      <label class="kc-field__label" for="kc-history">検索履歴の保存件数</label>
+      <input type="number" id="kc-history" class="kc-input kc-input--num" min="0" max="50" value="10">
+      <span class="kc-note">0 で履歴を保存しません（履歴は各利用者のブラウザーに保存されます）</span>
+    </div>
+    <div class="kc-field kc-field--inline">
+      <label class="kc-field__label" for="kc-placeholder">検索欄のプレースホルダー</label>
+      <input type="text" id="kc-placeholder" class="kc-input kc-input--wide" placeholder="キーワード検索（スペースで複数語）">
+    </div>
+  </section>
+
+  <section class="kc-section">
+    <h2 class="kc-h2">表示する一覧</h2>
+    <div class="kc-field">
+      <label class="kc-radio"><input type="radio" name="kc-view-scope" value="all" checked> すべての一覧</label>
+      <label class="kc-radio"><input type="radio" name="kc-view-scope" value="some"> 選択した一覧のみ</label>
+    </div>
+    <div class="kc-views" id="kc-views" hidden></div>
+  </section>
+
+  <div class="kc-actions">
+    <button type="button" class="kc-btn" id="kc-cancel">キャンセル</button>
+    <button type="button" class="kc-btn kc-btn--primary" id="kc-save">保存</button>
+    <span class="kc-error" id="kc-error" role="alert"></span>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>一覧画面モック</title>
+<link rel="stylesheet" href="../src/css/desktop.css">
+<style>body{font-family:sans-serif;margin:0;background:#f5f5f5}.bar{background:#fff;border-bottom:1px solid #ddd;padding:4px 8px}
+table{border-collapse:collapse;margin:16px;background:#fff;font-size:13px}td,th{border:1px solid #ddd;padding:6px 10px}th{background:#eef}
+#q{margin:0 16px;font:12px monospace;color:#555;word-break:break-all}</style></head>
+<body><div class="bar"><div id="header-space"></div></div>
+<p id="q"></p>
+<table><thead><tr><th>番号</th><th>会社名</th><th>担当者名</th><th>住所</th><th>顧客ランク</th></tr></thead><tbody>
+<tr><td data-code="レコード番号">1</td><td data-code="会社名">株式会社山田製作所</td><td data-code="担当者">山田 太郎</td><td data-code="住所">東京都千代田区</td><td data-code="ランク">Aランク</td></tr>
+<tr><td data-code="レコード番号">2</td><td data-code="会社名">東京ソフト株式会社</td><td data-code="担当者">佐藤 花子</td><td data-code="住所">東京都港区</td><td data-code="ランク">Bランク</td></tr>
+<tr><td data-code="レコード番号">3</td><td data-code="会社名">大阪商事</td><td data-code="担当者">鈴木 一郎</td><td data-code="住所">大阪府大阪市</td><td data-code="ランク">Cランク</td></tr>
+</tbody></table>
+<script src="mock-kintone.js"></script><script src="../src/js/query.js"></script><script src="../src/js/desktop.js"></script>
+<script>document.getElementById('q').textContent='query = '+(new URLSearchParams(location.search).get('query')||'(なし)');
+window.__handlers['app.record.index.show']({viewId:'101',type:'app.record.index.show'});</script>
+</body></html>
